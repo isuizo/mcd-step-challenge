@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>McDonald 2027 Step Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #DA291C;
+      --red-dark: #B71C1C;
+      --yellow: #FFC72C;
+      --yellow-dark: #E5A800;
+      --yellow-pale: #FFFAEC;
+      --bg: #FAFAF8;
+      --surface: #ffffff;
+      --border: #E5DDD0;
+      --text: #1C1C1C;
+      --muted: #767676;
+      --radius: 10px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: var(--red);
+      text-align: center;
+      padding: 2.5rem 1rem 2rem;
+      border-bottom: 5px solid var(--yellow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: 'M';
+      font-family: 'Fredoka One', cursive;
+      font-size: 22rem;
+      color: rgba(0,0,0,0.08);
+      position: absolute;
+      top: -5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.1rem, 7vw, 3.2rem);
+      color: var(--yellow);
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+
+    .header .sub {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1rem, 3.5vw, 1.5rem);
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 0.2rem;
+      position: relative;
+    }
+
+    .header .tagline {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.65rem;
+      font-style: italic;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .identity-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+      position: relative;
+    }
+
+    .identity-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .identity-select {
+      width: auto;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      background-color: rgba(255,255,255,0.1);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='rgba(255,255,255,0.55)' d='M5 7L0 0h10z'/%3E%3C/svg%3E");
+      border: 2px solid rgba(255,255,255,0.22);
+      border-radius: 50px;
+      padding: 0.4rem 2rem 0.4rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .identity-select:focus {
+      outline: none;
+      border-color: var(--yellow);
+      box-shadow: none;
+      color: white;
+    }
+
+    .identity-select.has-name {
+      color: var(--yellow);
+      border-color: rgba(255,199,44,0.5);
+    }
+
+    .identity-select option {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 600;
+      color: #1c1c1c;
+      background: white;
+    }
+
+    /* ── Stats bar ── */
+    .stats-bar {
+      background: var(--yellow);
+      display: flex;
+      justify-content: center;
+    }
+
+    .stat-item {
+      flex: 1;
+      max-width: 160px;
+      padding: 0.7rem 0.5rem;
+      text-align: center;
+      border-right: 1px solid rgba(0,0,0,0.1);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-value {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: var(--red-dark);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      display: flex;
+      background: var(--red-dark);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 0.85rem 0.5rem 0.75rem;
+      border: none;
+      background: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: rgba(255,255,255,0.55);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-btn:hover { color: white; background: rgba(255,255,255,0.07); }
+
+    .nav-btn.active {
+      color: var(--yellow);
+      border-bottom-color: var(--yellow);
+      background: rgba(0,0,0,0.15);
+    }
+
+    /* ── Layout ── */
+    .main { max-width: 620px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--red);
+      margin-bottom: 1rem;
+      box-shadow: 2px 3px 0 rgba(0,0,0,0.05);
+    }
+
+    .card-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--red);
+      margin-bottom: 1.1rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Forms ── */
+    .form-group { margin-bottom: 1.1rem; }
+
+    label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.4rem;
+    }
+
+    select, input[type="text"], input[type="date"],
+    input[type="number"], input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s;
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23DA291C' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(218,41,28,0.1);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.85rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.1s;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #1a1a1a;
+      box-shadow: 0 4px 0 var(--yellow-dark);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--yellow-dark); }
+    .btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--yellow-dark); }
+
+    .btn-secondary {
+      background: #f0ede8;
+      color: var(--text);
+      border: 2px solid var(--border);
+      box-shadow: none;
+    }
+    .btn-secondary:hover { background: #e8e4de; }
+
+    .btn-danger {
+      background: var(--red);
+      color: white;
+      box-shadow: 0 4px 0 var(--red-dark);
+    }
+    .btn-danger:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--red-dark); }
+    .btn-danger:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--red-dark); }
+
+    .btn-sm { width: auto; padding: 0.4rem 0.9rem; font-size: 0.75rem; border-radius: 6px; }
+
+    /* ── Steps widget ── */
+    .steps-display { text-align: center; padding: 1rem 0 0.5rem; }
+
+    .steps-num {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.75rem;
+      color: var(--red);
+      line-height: 1;
+    }
+
+    .steps-unit {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .steps-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.75rem;
+    }
+
+    .adj-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      flex-shrink: 0;
+      transition: border-color 0.15s, background 0.15s;
+      font-family: 'Nunito', sans-serif;
+    }
+    .adj-btn:hover { border-color: var(--red); background: #fff0ef; }
+
+    /* ── Feedback ── */
+    .msg {
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      display: none;
+    }
+    .msg.show { display: block; animation: fadeUp 0.2s ease; }
+    .msg-success { background: var(--yellow-pale); color: #7a5c00; border: 1px solid #f0d070; }
+    .msg-error   { background: #fff0ef; color: var(--red-dark); border: 1px solid #f5b3ae; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Leaderboard ── */
+    .period-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .period-btn {
+      flex: 1;
+      padding: 0.6rem 0.4rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--surface);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      transition: all 0.15s;
+    }
+    .period-btn.active { background: var(--red); color: white; border-color: var(--red); }
+    .period-btn:hover:not(.active) { border-color: var(--red); color: var(--red); }
+
+    .lb-entry {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1rem;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border);
+      margin-bottom: 0.6rem;
+      box-shadow: 2px 3px 0 rgba(0,0,0,0.04);
+    }
+
+    .lb-entry.r1 { border-left-color: var(--yellow); background: #FFFDF0; }
+    .lb-entry.r2 { border-left-color: #94a3b8;       background: #FAFBFC; }
+    .lb-entry.r3 { border-left-color: #c17f3e;       background: #FFFAF5; }
+
+    .rank-medal {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      min-width: 2.2rem;
+      text-align: center;
+      line-height: 1;
+    }
+    .rank-medal.gold   { color: var(--yellow-dark); }
+    .rank-medal.silver { color: #7d8fa0; }
+    .rank-medal.bronze { color: #a0622a; }
+    .rank-medal.plain  { font-size: 1rem; color: var(--muted); }
+
+    .lb-info { flex: 1; min-width: 0; }
+
+    .lb-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+
+    .lb-meta {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 0.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .bar-track { height: 5px; background: #ede8e0; border-radius: 99px; margin-top: 0.5rem; overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.4,0,0.2,1); }
+    .lb-entry  .bar-fill { background: linear-gradient(90deg, var(--red), #ff7c72); }
+    .r1        .bar-fill { background: linear-gradient(90deg, #E5A800, #FFC72C); }
+    .r2        .bar-fill { background: linear-gradient(90deg, #7d8fa0, #b5c3cf); }
+    .r3        .bar-fill { background: linear-gradient(90deg, #a0622a, #c17f3e); }
+
+    .lb-steps  { text-align: right; }
+    .lb-total  {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--red);
+      white-space: nowrap;
+    }
+    .lb-avg {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 0.1rem;
+      text-transform: uppercase;
+    }
+
+    .section-heading { margin-bottom: 1rem; }
+    .section-heading h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      color: var(--red);
+      letter-spacing: 0.5px;
+    }
+    .section-heading p { font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 0.1rem; }
+
+    /* ── History ── */
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0.75rem;
+      background: var(--yellow-pale);
+      border-radius: 8px;
+      border: 1px solid #f0e090;
+      margin-bottom: 0.4rem;
+    }
+    .history-date { font-weight: 700; font-size: 0.9rem; }
+    .history-sub  { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-top: 0.1rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    .history-steps { font-family: 'Fredoka One', cursive; font-size: 1.15rem; color: var(--red); }
+    .history-unit  { font-size: 0.65rem; font-weight: 800; color: var(--muted); text-align: right; text-transform: uppercase; }
+
+    /* ── Admin ── */
+    .lock-view { text-align: center; padding: 2rem 1rem; }
+    .lock-view h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+    .lock-view p { font-size: 0.875rem; color: var(--muted); font-weight: 600; margin-bottom: 1.25rem; }
+
+    .participant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.9rem;
+      background: var(--yellow-pale);
+      border-radius: 8px;
+      border: 1px solid #f0e090;
+      margin-bottom: 0.4rem;
+    }
+    .participant-row-name { font-weight: 700; font-size: 0.9rem; }
+    .participant-row-meta { font-size: 0.7rem; font-weight: 700; color: var(--muted); margin-top: 0.1rem; text-transform: uppercase; letter-spacing: 0.3px; }
+
+    .danger-card { border-left-color: var(--red); }
+    .danger-note { font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 1rem; }
+
+    /* ── Empty state ── */
+    .empty { text-align: center; padding: 2.5rem 1rem; color: var(--muted); }
+    .empty p { font-size: 0.875rem; font-weight: 600; line-height: 1.6; }
+
+    /* ── Toast ── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .toast {
+      background: var(--red);
+      color: white;
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 var(--red-dark);
+      animation: toastIn 0.25s ease, toastOut 0.3s ease 2.4s forwards;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    @keyframes toastIn  { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes toastOut { from { opacity:1; } to { opacity:0; transform:translateY(4px); } }
+
+    /* ── Confetti ── */
+    .confetti-piece {
+      position: fixed;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 998;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      0%   { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(100vh) rotate(540deg); }
+    }
+
+    /* ── Comparison chart modal ── */
+    .chart-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .chart-modal.show { display: flex; animation: fadeUp 0.25s ease; }
+
+    .chart-box {
+      background: white;
+      border-radius: 14px 14px 10px 10px;
+      width: 100%;
+      max-width: 580px;
+      padding: 1.25rem;
+      border-top: 5px solid var(--red);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+
+    .chart-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--red);
+      letter-spacing: 0.3px;
+    }
+
+    .chart-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .chart-close:hover { border-color: var(--red); color: var(--red); }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      margin-top: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .chart-who {
+      margin-bottom: 0.85rem;
+    }
+
+    .chart-who label {
+      margin-bottom: 0.35rem;
+    }
+
+    .lb-entry { cursor: pointer; }
+    .lb-entry:active { transform: scale(0.99); }
+
+    @media (max-width: 380px) {
+      .header h1 { font-size: 1.9rem; }
+      .steps-num  { font-size: 2.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <h1>McDonald 2027</h1>
+  <span class="sub">Step Challenge</span>
+  <p class="tagline">Stepping into 2027!!!</p>
+  <div class="identity-wrap">
+    <span class="identity-label">Name</span>
+    <select id="nameSelect" class="identity-select">
+      <option value="">select your name</option>
+    </select>
+  </div>
+</div>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-value" id="statTotal">--</div>
+    <div class="stat-label">Total Steps</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value" id="statWalkers">--</div>
+    <div class="stat-label">Walkers</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-value" id="statDays">--</div>
+    <div class="stat-label">Days Active</div>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <button class="nav-btn active" id="tab-log"         onclick="showView('log')">Log Steps</button>
+  <button class="nav-btn"        id="tab-leaderboard" onclick="showView('leaderboard')">Leaderboard</button>
+  <button class="nav-btn"        id="tab-admin"       onclick="showView('admin')">Settings</button>
+</nav>
+
+
+<!-- Main -->
+<div class="main">
+
+  <!-- LOG STEPS -->
+  <div class="view active" id="view-log">
+
+    <div class="card">
+      <div class="card-title">Log Your Steps</div>
+
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="dateInput">
+      </div>
+
+      <div class="form-group">
+        <label>Steps taken</label>
+        <div class="steps-display">
+          <div class="steps-num" id="stepsDisplay">0</div>
+          <div class="steps-unit">steps</div>
+        </div>
+        <div class="steps-row">
+          <button class="adj-btn" onclick="adjustSteps(-1000)">-</button>
+          <input type="number" id="stepsInput" placeholder="Enter steps..." min="0" max="100000" value="0">
+          <button class="adj-btn" onclick="adjustSteps(1000)">+</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="submitSteps()">Submit Steps</button>
+      <div class="msg msg-error"   id="logErr"></div>
+      <div class="msg msg-success" id="logOk"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your Recent Logs</div>
+      <div id="myHistory">
+        <div class="empty">
+          <p>Select your name above to see your history.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div class="view" id="view-leaderboard">
+
+    <div class="section-heading">
+      <h2>Leaderboard</h2>
+      <p>Who's leading the pack?</p>
+    </div>
+
+    <div class="period-tabs">
+      <button class="period-btn active" id="period-week"      onclick="setPeriod('week')">This Week</button>
+      <button class="period-btn"        id="period-yesterday" onclick="setPeriod('yesterday')">Yesterday</button>
+      <button class="period-btn"        id="period-all"       onclick="setPeriod('all')">All Time</button>
+    </div>
+
+    <div id="lbList"></div>
+
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="view" id="view-admin">
+
+    <div class="card">
+      <div class="card-title">Add Participant</div>
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" id="newName" placeholder="Enter name..."
+          onkeydown="if(event.key==='Enter') addParticipant()">
+      </div>
+      <button class="btn btn-primary" onclick="addParticipant()">Add Participant</button>
+      <div class="msg msg-error"   id="addErr"></div>
+      <div class="msg msg-success" id="addOk"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">All Participants</div>
+      <div id="participantList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">PIN</div>
+      <div class="danger-note">If your PIN isn't working, clear it and re-enter when prompted.</div>
+      <button class="btn btn-secondary" onclick="resetPin()">Clear PIN</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Comparison chart modal -->
+<div class="chart-modal" id="chartModal" onclick="if(event.target===this)closeChart()">
+  <div class="chart-box">
+    <div class="chart-header">
+      <div class="chart-title" id="chartTitle"></div>
+      <button class="chart-close" onclick="closeChart()">&#215;</button>
+    </div>
+    <div class="chart-legend" id="chartLegend"></div>
+    <svg class="chart-svg" id="chartSvg" viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="chart-note" id="chartNote"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════════
+const ADMIN_PASSWORD = 'mcdonald2027'; // change before going live
+const DAILY_GOAL = 10000;
+
+// ═══════════════════════════════════════════════════════════════
+// PIN — read from URL (?pin=...). Validity checked by Supabase RLS,
+// not here. This just gates the UI so writes can't be attempted
+// without the invite link.
+// ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// SUPABASE
+// ═══════════════════════════════════════════════════════════════
+const SUPABASE_URL      = 'https://dzbmvpkcsdpwbysgwjdo.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ZprGv8WdgSpsNIyia5kfcA_NZnEvmUN';
+
+let sessionPin = new URLSearchParams(location.search).get('pin') || getCookie('mcd_pin') || '';
+let db = buildDb();
+
+function buildDb() {
+  return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    global: { headers: { 'x-app-pin': sessionPin } }
+  });
+}
+
+function requirePin(errId) {
+  if (sessionPin) return true;
+  const entered = prompt('Enter the PIN:');
+  if (!entered) return false;
+  sessionPin = entered.trim();
+  setCookie('mcd_pin', sessionPin);
+  db = buildDb();
+  return true;
+}
+
+function resetPin() {
+  sessionPin = '';
+  setCookie('mcd_pin', '');
+  db = buildDb();
+  toast('PIN cleared — you will be prompted on next action');
+}
+
+function handleDbError(error) {
+  if (error?.code === '42501' || error?.message?.includes('row-level security')) {
+    sessionPin = '';
+    db = buildDb();
+    throw new Error('Incorrect PIN — try again.');
+  }
+  throw error;
+}
+
+async function apiGetParticipants() {
+  const { data, error } = await db
+    .from('participants')
+    .select('name')
+    .order('name');
+  if (error) throw error;
+  return data.map(r => r.name);
+}
+
+async function apiGetEntries() {
+  const { data, error } = await db
+    .from('step_entries')
+    .select('*');
+  if (error) throw error;
+  return data;
+}
+
+async function apiSubmitSteps(name, date, steps) {
+  const { error } = await db
+    .from('step_entries')
+    .upsert({ name, date, steps }, { onConflict: 'name,date' });
+  if (error) handleDbError(error);
+}
+
+async function apiAddParticipant(name) {
+  const { data } = await db
+    .from('participants')
+    .select('name')
+    .ilike('name', name)
+    .limit(1);
+  if (data && data.length) throw new Error(`${name} is already in the challenge.`);
+  const { error } = await db.from('participants').insert({ name });
+  if (error) handleDbError(error);
+}
+
+
+// ═══════════════════════════════════════════════════════════════
+// COOKIES
+// ═══════════════════════════════════════════════════════════════
+function setCookie(key, val) {
+  document.cookie = `${key}=${encodeURIComponent(val)}; max-age=31536000; path=/`;
+}
+function getCookie(key) {
+  const match = document.cookie.match(new RegExp('(?:^|; )' + key + '=([^;]*)'));
+  return match ? decodeURIComponent(match[1]) : '';
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let participants = [];
+let entries = [];
+let period = 'week';
+
+// ═══════════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════════
+async function init() {
+  document.getElementById('dateInput').value = todayISO();
+  document.getElementById('stepsInput').addEventListener('input', syncStepsDisplay);
+  await reload();
+}
+
+async function reload() {
+  [participants, entries] = await Promise.all([apiGetParticipants(), apiGetEntries()]);
+  populateSelect();
+  renderLeaderboard();
+  renderStats();
+}
+
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.getElementById('tab-' + v).classList.add('active');
+  if (v === 'leaderboard') renderLeaderboard();
+  if (v === 'admin') renderParticipantList();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEPS INPUT
+// ═══════════════════════════════════════════════════════════════
+function syncStepsDisplay() {
+  const v = Math.max(0, parseInt(document.getElementById('stepsInput').value) || 0);
+  document.getElementById('stepsDisplay').textContent = v.toLocaleString();
+}
+
+function adjustSteps(delta) {
+  const inp = document.getElementById('stepsInput');
+  inp.value = Math.max(0, Math.min(100000, (parseInt(inp.value) || 0) + delta));
+  syncStepsDisplay();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LOG STEPS
+// ═══════════════════════════════════════════════════════════════
+function populateSelect() {
+  const sel     = document.getElementById('nameSelect');
+  const current = sel.value || localStorage.getItem('mcd_name') || '';
+  sel.innerHTML = '<option value="">select your name</option>';
+  participants.forEach(n => {
+    const o = document.createElement('option');
+    o.value = o.textContent = n;
+    sel.appendChild(o);
+  });
+  if (current && participants.includes(current)) {
+    sel.value = current;
+    sel.classList.add('has-name');
+    renderHistory(current);
+  }
+}
+
+document.getElementById('nameSelect').addEventListener('change', function () {
+  if (this.value) {
+    localStorage.setItem('mcd_name', this.value);
+    this.classList.add('has-name');
+    renderHistory(this.value);
+  } else {
+    this.classList.remove('has-name');
+  }
+});
+
+async function submitSteps() {
+  if (!requirePin('logErr')) return;
+  const name  = document.getElementById('nameSelect').value;
+  const date  = document.getElementById('dateInput').value;
+  const steps = parseInt(document.getElementById('stepsInput').value) || 0;
+
+  if (!name)          return flashMsg('logErr', 'Select your name at the top first.');
+  if (!date)          return flashMsg('logErr', 'Please select a date.');
+  if (steps <= 0)     return flashMsg('logErr', 'Please enter more than 0 steps.');
+  if (steps > 100000) return flashMsg('logErr', 'Max is 100,000 steps per day.');
+
+  try {
+    await apiSubmitSteps(name, date, steps);
+    entries = await apiGetEntries();
+    flashMsg('logOk', `Logged ${steps.toLocaleString()} steps for ${name} on ${fmtDate(date)}!`);
+    if (steps >= DAILY_GOAL) celebrate();
+    renderHistory(name);
+    renderStats();
+  } catch (err) {
+    flashMsg('logErr', err.message || 'Something went wrong. Try again.');
+  }
+}
+
+function renderHistory(name) {
+  const rows = entries
+    .filter(e => e.name === name)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 7);
+
+  const el = document.getElementById('myHistory');
+  if (!rows.length) {
+    el.innerHTML = '<div class="empty"><p>No steps logged yet. Get walking!</p></div>';
+    return;
+  }
+  el.innerHTML = rows.map(e => {
+    const pct   = Math.min(100, Math.round(e.steps / DAILY_GOAL * 100));
+    const badge = e.steps >= DAILY_GOAL ? 'Goal met' : `${pct}% of daily goal`;
+    return `
+      <div class="history-row">
+        <div>
+          <div class="history-date">${fmtDate(e.date)}</div>
+          <div class="history-sub">${badge}</div>
+        </div>
+        <div>
+          <div class="history-steps">${e.steps.toLocaleString()}</div>
+          <div class="history-unit">steps</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEADERBOARD
+// ═══════════════════════════════════════════════════════════════
+function setPeriod(p) {
+  period = p;
+  document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('period-' + p).classList.add('active');
+  renderLeaderboard();
+}
+
+function filteredEntries() {
+  const now = new Date();
+  return entries.filter(e => {
+    if (period === 'all') return true;
+    const d = new Date(e.date + 'T12:00:00');
+    if (period === 'week') {
+      const cutoff = new Date(now);
+      cutoff.setDate(cutoff.getDate() - 7);
+      return d >= cutoff;
+    }
+    if (period === 'yesterday') {
+      const yest = new Date(now);
+      yest.setDate(yest.getDate() - 1);
+      return e.date === yest.toISOString().split('T')[0];
+    }
+    return true;
+  });
+}
+
+function renderLeaderboard() {
+  const pool = filteredEntries();
+  const totals = {}, daysets = {};
+  pool.forEach(e => {
+    totals[e.name]  = (totals[e.name]  || 0) + e.steps;
+    daysets[e.name] = daysets[e.name] || new Set();
+    daysets[e.name].add(e.date);
+  });
+
+  const data = participants
+    .map(name => ({
+      name,
+      total: totals[name] || 0,
+      days:  daysets[name] ? daysets[name].size : 0,
+      avg:   daysets[name] ? Math.round((totals[name] || 0) / daysets[name].size) : 0,
+    }))
+    .filter(p => p.total > 0)
+    .sort((a, b) => b.total - a.total);
+
+  const el = document.getElementById('lbList');
+  if (!data.length) {
+    el.innerHTML = '<div class="empty"><p>No steps logged for this period yet. Be the first!</p></div>';
+    return;
+  }
+
+  const max = data[0].total;
+  const medalClass = ['gold', 'silver', 'bronze'];
+  const medalLabel = ['1st', '2nd', '3rd'];
+
+  el.innerHTML = data.map((p, i) => {
+    const rank = i + 1;
+    const cls  = rank <= 3 ? ` r${rank}` : '';
+    const badge = rank <= 3
+      ? `<div class="rank-medal ${medalClass[i]}">${medalLabel[i]}</div>`
+      : `<div class="rank-medal plain">${rank}</div>`;
+    const pct = max > 0 ? (p.total / max * 100).toFixed(1) : 0;
+    const safeName = p.name.replace(/'/g, "\\'");
+    return `
+      <div class="lb-entry${cls}" onclick="showComparison('${safeName}')">
+        ${badge}
+        <div class="lb-info">
+          <div class="lb-name">${p.name}</div>
+          <div class="lb-meta">${p.days} day${p.days !== 1 ? 's' : ''} logged</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="lb-steps">
+          <div class="lb-total">${p.total.toLocaleString()}</div>
+          ${period !== 'yesterday' ? `<div class="lb-avg">${p.avg.toLocaleString()} / day</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATS BAR
+// ═══════════════════════════════════════════════════════════════
+function renderStats() {
+  const total   = entries.reduce((s, e) => s + e.steps, 0);
+  const walkers = new Set(entries.map(e => e.name)).size;
+  const days    = new Set(entries.map(e => e.date)).size;
+  document.getElementById('statTotal').textContent =
+    total >= 1e6 ? (total / 1e6).toFixed(1) + 'M' : total.toLocaleString();
+  document.getElementById('statWalkers').textContent = walkers;
+  document.getElementById('statDays').textContent    = days;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════════
+async function addParticipant() {
+  if (!requirePin('addErr')) return;
+  const inp  = document.getElementById('newName');
+  const name = inp.value.trim();
+  if (!name || name.length < 2) return flashMsg('addErr', 'Name must be at least 2 characters.');
+  if (name.length > 50)         return flashMsg('addErr', 'Name is too long.');
+  try {
+    await apiAddParticipant(name);
+    participants = await apiGetParticipants();
+    populateSelect();
+    renderParticipantList();
+    renderLeaderboard();
+    inp.value = '';
+    flashMsg('addOk', `${name} has been added! Refreshing...`);
+    setTimeout(() => location.reload(), 1500);
+  } catch (err) {
+    flashMsg('addErr', err.message || 'Could not add participant.');
+  }
+}
+
+
+function renderParticipantList() {
+  const el = document.getElementById('participantList');
+  if (!participants.length) {
+    el.innerHTML = '<div class="empty"><p>No participants yet.</p></div>';
+    return;
+  }
+  el.innerHTML = participants.map(name => {
+    const count = entries.filter(e => e.name === name).length;
+    return `
+      <div class="participant-row">
+        <div class="participant-row-name">${name}</div>
+        <div class="participant-row-meta">${count} entr${count !== 1 ? 'ies' : 'y'} logged</div>
+      </div>`;
+  }).join('');
+}
+
+async function confirmReset() {
+  if (!requirePin()) return;
+  if (!confirm('Delete ALL step entries for everyone? This cannot be undone.')) return;
+  if (!confirm('Last chance. Are you absolutely sure?')) return;
+  await apiResetEntries();
+  entries = [];
+  renderLeaderboard();
+  renderStats();
+  renderParticipantList();
+  toast('All step data cleared');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// COMPARISON CHART
+// ═══════════════════════════════════════════════════════════════
+function showComparison(clickedName) {
+  const myName = document.getElementById('nameSelect').value || null;
+  renderComparisonChart(clickedName, myName);
+  document.getElementById('chartModal').classList.add('show');
+}
+
+function renderComparisonChart(clickedName, myName) {
+  // Build last-14-day window, keeping only days either person has data
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push(d.toISOString().split('T')[0]);
+  }
+  const activeDays = days.filter(d =>
+    entries.some(e => (e.name === clickedName || e.name === myName) && e.date === d)
+  );
+  if (!activeDays.length) { toast('No data yet for this person'); return; }
+
+  const series = [{
+    name: clickedName,
+    color: '#DA291C',
+    data: activeDays.map(d => { const e = entries.find(e => e.name === clickedName && e.date === d); return e ? e.steps : null; })
+  }];
+
+  if (myName && myName !== clickedName) {
+    series.push({
+      name: myName + ' (you)',
+      color: '#E5A800',
+      data: activeDays.map(d => { const e = entries.find(e => e.name === myName && e.date === d); return e ? e.steps : null; })
+    });
+  }
+
+  document.getElementById('chartTitle').textContent =
+    series.length > 1 ? `${clickedName} vs ${myName}` : clickedName;
+
+  document.getElementById('chartLegend').innerHTML = series.map(s =>
+    `<span class="legend-dot" style="background:${s.color}"></span>${s.name}`
+  ).join('<span style="display:inline-block;width:1rem"></span>');
+
+  document.getElementById('chartNote').textContent =
+    series.length === 1 ? 'Select your name at the top to compare' : '';
+  renderChartSVG(activeDays, series);
+}
+
+function closeChart() {
+  document.getElementById('chartModal').classList.remove('show');
+}
+
+function renderChartSVG(days, seriesList) {
+  const W = 500, H = 200;
+  const PAD = { top: 20, right: 48, bottom: 36, left: 48 };
+  const cW = W - PAD.left - PAD.right;
+  const cH = H - PAD.top - PAD.bottom;
+
+  const allVals = seriesList.flatMap(s => s.data).filter(v => v !== null);
+  const maxVal  = Math.max(...allVals, DAILY_GOAL, 1000);
+
+  const xOf = i => PAD.left + (days.length > 1 ? (i / (days.length - 1)) : 0.5) * cW;
+  const yOf = v => PAD.top + cH - (v / maxVal) * cH;
+
+  let svg = '';
+
+  // Horizontal grid + y labels
+  [0, 0.25, 0.5, 0.75, 1].forEach(t => {
+    const v = maxVal * t;
+    const y = yOf(v);
+    svg += `<line x1="${PAD.left}" y1="${y}" x2="${W - PAD.right}" y2="${y}"
+      stroke="#ede8e0" stroke-width="${t === 0 ? 1.5 : 1}"/>`;
+    const label = v >= 1000 ? (v / 1000).toFixed(0) + 'k' : Math.round(v).toString();
+    svg += `<text x="${PAD.left - 5}" y="${y + 4}" text-anchor="end"
+      font-size="9" fill="#aaa" font-family="Nunito,sans-serif">${label}</text>`;
+  });
+
+  // Daily goal dashed line
+  if (DAILY_GOAL <= maxVal) {
+    const gy = yOf(DAILY_GOAL);
+    svg += `<line x1="${PAD.left}" y1="${gy}" x2="${W - PAD.right}" y2="${gy}"
+      stroke="#FFC72C" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.8"/>`;
+    svg += `<text x="${W - PAD.right + 3}" y="${gy + 4}"
+      font-size="8" fill="#E5A800" font-family="Nunito,sans-serif" font-weight="800">Goal</text>`;
+  }
+
+  // Series lines + dots
+  seriesList.forEach(s => {
+    const pts = days.map((d, i) => s.data[i] !== null ? { x: xOf(i), y: yOf(s.data[i]) } : null);
+    const connected = pts.map((p, i) => p ? { ...p, i } : null).filter(Boolean);
+
+    if (connected.length > 1) {
+      let area = `M ${connected[0].x} ${PAD.top + cH}`;
+      connected.forEach(p => { area += ` L ${p.x} ${p.y}`; });
+      area += ` L ${connected[connected.length - 1].x} ${PAD.top + cH} Z`;
+      svg += `<path d="${area}" fill="${s.color}" opacity="0.07"/>`;
+
+      let line = `M ${connected[0].x} ${connected[0].y}`;
+      connected.slice(1).forEach(p => { line += ` L ${p.x} ${p.y}`; });
+      svg += `<path d="${line}" fill="none" stroke="${s.color}"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+
+    connected.forEach(p => {
+      svg += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${s.color}" stroke="white" stroke-width="2"/>`;
+    });
+  });
+
+  // X axis date labels (every 2nd if many days)
+  const step = days.length <= 7 ? 1 : 2;
+  days.forEach((d, i) => {
+    if (i % step !== 0 && i !== days.length - 1) return;
+    const [, m, day] = d.split('-');
+    svg += `<text x="${xOf(i)}" y="${H - 4}" text-anchor="middle"
+      font-size="9" fill="#aaa" font-family="Nunito,sans-serif">${parseInt(m)}/${parseInt(day)}</text>`;
+  });
+
+  document.getElementById('chartSvg').innerHTML = svg;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════════════════════
+function fmtDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+}
+
+function flashMsg(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+function toast(msg) {
+  const wrap = document.getElementById('toasts');
+  const el   = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+function celebrate() {
+  const colors = [
+    '#FFC72C','#DA291C','#FFF','#E5A800','#B71C1C','#FFE066'
+  ];
+  for (let i = 0; i < 50; i++) {
+    const p    = document.createElement('div');
+    p.className = 'confetti-piece';
+    const size  = Math.random() * 8 + 6;
+    p.style.cssText = `
+      left:${Math.random()*100}vw; top:-10px;
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*1.5+1.5}s;
+      animation-delay:${Math.random()*0.4}s;
+    `;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3000);
+  }
+  toast('Daily goal reached! Amazing work!');
+}
+
+init();
+</script>
+</body>
+</html>
