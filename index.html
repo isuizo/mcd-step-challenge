@@ -833,9 +833,9 @@
     </div>
 
     <div class="period-tabs">
-      <button class="period-btn active" id="period-week"      onclick="setPeriod('week')">This Week</button>
-      <button class="period-btn"        id="period-yesterday" onclick="setPeriod('yesterday')">Yesterday</button>
+      <button class="period-btn active" id="period-month"     onclick="setPeriod('month')">Month So Far</button>
       <button class="period-btn"        id="period-all"       onclick="setPeriod('all')">All Time</button>
+      <button class="period-btn"        id="period-yesterday" onclick="setPeriod('yesterday')">Yesterday</button>
     </div>
 
     <div id="lbList"></div>
@@ -992,13 +992,17 @@ function getCookie(key) {
 // ═══════════════════════════════════════════════════════════════
 let participants = [];
 let entries = [];
-let period = 'week';
+let period = 'month';
 
 // ═══════════════════════════════════════════════════════════════
 // BOOT
 // ═══════════════════════════════════════════════════════════════
 async function init() {
-  document.getElementById('dateInput').value = todayISO();
+  const di = document.getElementById('dateInput');
+  const minD = new Date(); minD.setDate(minD.getDate() - 7);
+  di.min = minD.toISOString().split('T')[0];
+  di.max = todayISO();
+  di.value = todayISO();
   document.getElementById('stepsInput').addEventListener('input', syncStepsDisplay);
   await reload();
 }
@@ -1134,12 +1138,11 @@ function setPeriod(p) {
 function filteredEntries() {
   const now = new Date();
   return entries.filter(e => {
-    if (period === 'all') return true;
+    if (period === 'all') return e.date >= '2027-01-01';
     const d = new Date(e.date + 'T12:00:00');
-    if (period === 'week') {
-      const cutoff = new Date(now);
-      cutoff.setDate(cutoff.getDate() - 7);
-      return d >= cutoff;
+    if (period === 'month') {
+      const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0');
+      return e.date.startsWith(y + '-' + m);
     }
     if (period === 'yesterday') {
       const yest = new Date(now);
@@ -1207,9 +1210,10 @@ function renderLeaderboard() {
 // STATS BAR
 // ═══════════════════════════════════════════════════════════════
 function renderStats() {
-  const total   = entries.reduce((s, e) => s + e.steps, 0);
-  const walkers = new Set(entries.map(e => e.name)).size;
-  const days    = new Set(entries.map(e => e.date)).size;
+  const thisYear = entries.filter(e => e.date.startsWith('2027-'));
+  const total   = thisYear.reduce((s, e) => s + e.steps, 0);
+  const walkers = new Set(thisYear.map(e => e.name)).size;
+  const days    = new Set(thisYear.map(e => e.date)).size;
   document.getElementById('statTotal').textContent =
     total >= 1e6 ? (total / 1e6).toFixed(1) + 'M' : total.toLocaleString();
   document.getElementById('statWalkers').textContent = walkers;
